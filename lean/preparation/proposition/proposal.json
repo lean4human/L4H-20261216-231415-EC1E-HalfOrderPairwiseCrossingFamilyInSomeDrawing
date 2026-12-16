@@ -1,0 +1,90 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$n/2$",
+      "id": "size",
+      "lean_fragment": "S.card = n / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "one can arrange",
+      "id": "placement",
+      "lean_fragment": "∃ p : Fin n → Pt75, general75 p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "pairwise crossing edges",
+      "id": "crossing",
+      "lean_fragment": "e ≠ f → crosses75 p e f",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ee6f41887171e001b2da96b8ccff7cc1902abf87",
+  "reading": {
+    "en": {
+      "contribution": "The construction gives the largest possible number of edges in a pairwise crossing family on some placement.",
+      "credit": "The TOPP entry records the construction in its lower bound. Bose, Hurtado, Rivera-Campo and Wood state the rounded form after Problem 16.",
+      "motivation": "This is an existence assertion about one placement. The coloring lower bound follows by using that placement as an input.",
+      "statement": "For every $n$, some set of $n$ points in the plane in general position has $\\lfloor n/2\\rfloor$ pairwise crossing edges.",
+      "title": "A pairwise crossing family using all but at most one vertex"
+    },
+    "zh": {
+      "contribution": "这个构造使两两交叉边族的边数达到所有摆放方式中的最大值。",
+      "credit": "TOPP 在下界论证中提到这一构造。Bose、Hurtado、Rivera-Campo 和 Wood 在问题 16 后明确写出取整形式。",
+      "motivation": "这里要构造一种点的摆放方式。把这组点用作输入即可推出颜色数下界。",
+      "statement": "对每个 $n$，存在一个含 $n$ 个点的一般位置平面点集，其中有 $\\lfloor n/2\\rfloor$ 条边两两交叉。",
+      "title": "至多闲置一个顶点的两两交叉边族"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-231415-EC1E-HalfOrderPairwiseCrossingFamilyInSomeDrawing",
+  "review_scope": {
+    "boundary_cases": "Use the empty family for zero or one point. At two or three points a singleton works. For odd order the construction leaves one vertex unused. The displayed half in the entry is exact at even orders.",
+    "correspondence": {
+      "conclusion": "For every $n$, some set of $n$ points in the plane in general position has $\\lfloor n/2\\rfloor$ pairwise crossing edges.",
+      "correspondence": "The existential placement precedes the finite family. Its cardinality uses natural division by two as in the rounded statement on page 124 of the cited paper. Quantification over distinct family members implements pairwise crossing.",
+      "definitions": "The determinant condition excludes precisely collinear triples of distinct labels. Each edge occurs once. The crossing relation tests whether two open segments have a common point.",
+      "hypotheses": "The points are distinct with no three collinear. Every pair determines a straight edge. Two distinct edges cross if their open segments intersect. Concurrence of several crossings is allowed.",
+      "reviewer": "site-review-KAMHluS4mrkl5za5INNJa0fIiZOomFElap4MxVVANO8",
+      "scope": "For order at least two place twice the desired number of points on a circle as equally spaced endpoints of diameters. If needed place one more point on that circle away from the others. A line meets the circle at most twice. All chosen diameters meet at the center, which lies in each open segment.",
+      "source_statement": "For every $n$, some set of $n$ points in the plane in general position has $\\lfloor n/2\\rfloor$ pairwise crossing edges."
+    },
+    "dependencies": "Finite subsets of increasing pairs of labels, the real determinant and open segments.",
+    "domains": "Natural numbers of points in the real plane. Each edge is a pair of distinct labels in increasing order.",
+    "nonvacuity": "The two diagonals of a convex quadrilateral cross. Distinct crossing edges have no shared end, so a larger family is impossible.",
+    "preparer": "site-publication-ee6f41887171e001b2da96b8ccff7cc1902abf87",
+    "reviewer": "site-review-KAMHluS4mrkl5za5INNJa0fIiZOomFElap4MxVVANO8",
+    "source_sha256": "492e2e715635785538b0518cf2fcd914418c843dba15e12d2011a8f674485307",
+    "target_digest": "92f41f4217eccd09236a105333ad6c2664975dcad7fa200c159087ce0dc2a9e7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Prosenjit Bose",
+      "Ferran Hurtado",
+      "Eduardo Rivera-Campo",
+      "David R. Wood"
+    ],
+    "locator": "Problem 75, Partial and Related Results, crossing family",
+    "path": "README.md",
+    "prior_credit": "The TOPP entry records the construction in its lower bound. Bose, Hurtado, Rivera-Campo and Wood state the rounded form after Problem 16.",
+    "revision": "ee6f41887171e001b2da96b8ccff7cc1902abf87",
+    "sha256": "492e2e715635785538b0518cf2fcd914418c843dba15e12d2011a8f674485307"
+  },
+  "source_digest": "492e2e715635785538b0518cf2fcd914418c843dba15e12d2011a8f674485307",
+  "sources": {
+    "README.md": {
+      "sha256": "492e2e715635785538b0518cf2fcd914418c843dba15e12d2011a8f674485307"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.Segment\nimport Mathlib.Basic.Real.Basic\n\nabbrev Pt75 := ℝ × ℝ\nabbrev Edge75 (n : ℕ) := {ij : Fin n × Fin n // ij.1 < ij.2}\n\ndef turn75 (a b c : Pt75) : ℝ :=\n  (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1)\n\ndef general75 {n : ℕ} (p : Fin n → Pt75) : Prop :=\n  Function.Injective p ∧ ∀ i j k, i ≠ j → i ≠ k → j ≠ k → turn75 (p i) (p j) (p k) ≠ 0\n\ndef inside75 {n : ℕ} (p : Fin n → Pt75) (e : Edge75 n) : Set Pt75 :=\n  openSegment ℝ (p e.val.1) (p e.val.2)\n\ndef crosses75 {n : ℕ} (p : Fin n → Pt75) (e f : Edge75 n) : Prop :=\n  e ≠ f ∧ (inside75 p e ∩ inside75 p f).Nonempty\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ p : Fin n → Pt75, general75 p ∧\n    ∃ S : Finset (Edge75 n), S.card = n / 2 ∧\n      ∀ e ∈ S, ∀ f ∈ S, e ≠ f → crosses75 p e f",
+    "state": "preparing",
+    "target_digest": "92f41f4217eccd09236a105333ad6c2664975dcad7fa200c159087ce0dc2a9e7"
+  },
+  "target_id": "proposition"
+}
