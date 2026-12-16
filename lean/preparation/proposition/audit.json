@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零阶与一阶取空族，二阶只取唯一一条边。",
+      "clause": "size",
+      "conclusion": "恰有一半取整条边，偶数阶覆盖全部端点，奇数阶余一端点。",
+      "definitions": "有限集基数等于自然数除以二，自动向下取整。",
+      "dependencies": "凸位置的四点以交替顺序出现时，两条对角线在内部相交。",
+      "hypotheses": "边端点来自同一单射标号，边以小端点在前的方式编码。",
+      "nonvacuity": "在抛物线上按横坐标取点，并把前后一半按顺序配对。",
+      "quantifiers": "每个自然数阶数都各自存在一个有限边族。",
+      "scope_and_credit": "固定条目陈述存在性，Bose 等人在问题十六后明确取整。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一阶的三点条件真空成立，零阶用空函数见证。",
+      "clause": "placement",
+      "conclusion": "取连续整数为横坐标即可构造所需的点集嵌入。",
+      "definitions": "标号单射加任意三不同标号的行列式非零，等价于一般位置。",
+      "dependencies": "抛物线每点的切线提供支撑，按横坐标排列就是凸包顺序的一段。",
+      "hypotheses": "不同横坐标的抛物线点可用两横坐标之差证明单射。",
+      "nonvacuity": "直线至多与非退化抛物线相交两次，所有不同三点非共线。",
+      "quantifiers": "给每个自然数阶数单独选择同样多的实平面点。",
+      "scope_and_credit": "条目说存在这样的摆放，Lean 保留了这个存在量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空族和单边族都满足不同边成对条件，四阶已有对角线实例。",
+      "clause": "crossing",
+      "conclusion": "两个凸四边形对角线的内部相交，给出任意两边的开线段交点。",
+      "definitions": "两边的实开线段交集非空；共同端点本身不属于交集。",
+      "dependencies": "几何步骤是凸四边形对角线相交；一般位置保证没有退化直线。",
+      "hypotheses": "同一抛物线凸链上的配对使用互异端点，任意两对都交替。",
+      "nonvacuity": "当半数至少为二时，任取不同的前半索引给出四个不同端点。",
+      "quantifiers": "对族中任意两条不同边同时施加交叉条件。",
+      "scope_and_credit": "该构造解释原条目的下界例子，并与所引论文第 124 页断言一致。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a19e5a7a5d8625bbe07031ad1cac91bcc49f0612b1a61ba3fb95f4c30993f1a8",
+  "repository": "lean4human/L4H-20261216-231415-EC1E-HalfOrderPairwiseCrossingFamilyInSomeDrawing",
+  "reviewer_operation": "site-review-KAMHluS4mrkl5za5INNJa0fIiZOomFElap4MxVVANO8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定条目第十四行的构造横跨三个必要成分，即每个给定点数可选一个一般位置摆放、边族恰有向下取整一半的点数、且族内不同边的开线段相交。Bose 等人在第 124 页问题 16 后明确写出取整。对各成分已核对引文、精确 Lean 片段、源手稿和目标的字节摘要及编译。",
+  "source_digest": "492e2e715635785538b0518cf2fcd914418c843dba15e12d2011a8f674485307",
+  "target_id": "proposition"
+}
