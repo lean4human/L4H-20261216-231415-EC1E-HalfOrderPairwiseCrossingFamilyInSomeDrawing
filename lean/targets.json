@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-231415-EC1E-HalfOrderPairwiseCrossingFamilyInSomeDrawing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "92f41f4217eccd09236a105333ad6c2664975dcad7fa200c159087ce0dc2a9e7",
+      "source": {
+        "revision": "ee6f41887171e001b2da96b8ccff7cc1902abf87",
+        "path": "README.md",
+        "sha256": "492e2e715635785538b0518cf2fcd914418c843dba15e12d2011a8f674485307",
+        "authors": [
+          "Prosenjit Bose",
+          "Ferran Hurtado",
+          "Eduardo Rivera-Campo",
+          "David R. Wood"
+        ],
+        "locator": "Problem 75, Partial and Related Results, crossing family",
+        "prior_credit": "The TOPP entry records the construction in its lower bound. Bose, Hurtado, Rivera-Campo and Wood state the rounded form after Problem 16."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every $n$, some set of $n$ points in the plane in general position has $\\lfloor n/2\\rfloor$ pairwise crossing edges.",
+          "title": "A pairwise crossing family using all but at most one vertex",
+          "value": "The construction gives the largest possible number of edges in a pairwise crossing family on some placement."
+        },
+        "zh": {
+          "statement": "对每个 $n$，存在一个含 $n$ 个点的一般位置平面点集，其中有 $\\lfloor n/2\\rfloor$ 条边两两交叉。",
+          "title": "至多闲置一个顶点的两两交叉边族",
+          "value": "这个构造使两两交叉边族的边数达到所有摆放方式中的最大值。"
+        }
+      }
+    }
+  }
 }
